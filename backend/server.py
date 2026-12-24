@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field, EmailStr
 import base64
 import llm
 import keep_awake
+import hosting_hours
 
 RENDER_SYSTEM = ("You are an expert architectural visualizer producing precise "
                  "isometric cutaway diagrams of healthcare rooms.")
@@ -2897,6 +2898,9 @@ async def list_room_attachments(room_id: str, user=Depends(_room_access)):
 
 
 # ---------- Health ----------
+@api.get("/hosting-hours")
+async def get_hosting_hours(): return await hosting_hours.report(client)
+
 @api.get("/")
 async def root(): return {"service": "HealthcareCanvas Co-Design Platform", "ok": True, "seed_version": SEED_VERSION}
 
@@ -4503,6 +4507,7 @@ async def migrate_legacy_rooms():
 @app.on_event("startup")
 async def on_startup():
     app.state.keep_awake = keep_awake.start(db)
+    app.state.hosting_hours = hosting_hours.start(client, "carecanvas")
     await db.users.create_index("email", unique=True)
     await db.hierarchy.create_index("parent_id")
     await db.rules.create_index("rule_id")
