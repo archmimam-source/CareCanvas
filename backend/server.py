@@ -4502,7 +4502,7 @@ async def migrate_legacy_rooms():
 
 @app.on_event("startup")
 async def on_startup():
-    app.state.keep_awake = keep_awake.start()
+    app.state.keep_awake = keep_awake.start(db)
     await db.users.create_index("email", unique=True)
     await db.hierarchy.create_index("parent_id")
     await db.rules.create_index("rule_id")
