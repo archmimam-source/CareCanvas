@@ -51,7 +51,7 @@ The first start seeds components, rules, the bundled Revit families and demo acc
 ### Free-tier behaviour
 
 - https://healthcarecanvas.netlify.app is the shared public link. It is a Netlify site holding only a `_redirects` file that relays every path to the Render static site: `/* https://carecanvas-2r7w.onrender.com/:splat 200!`. Its address must stay in `EXTRA_CORS_ORIGINS`.
-- `KEEP_AWAKE=1` stops the free API from sleeping and reads the database every 10 minutes so Atlas does not pause the free cluster (if it ever is paused, press Resume in Atlas, then redeploy the API). Use it on one service per Render workspace only: it needs up to 744 of the 750 free hours a month.
+- `KEEP_AWAKE=0`: the free API sleeps after about 15 minutes without traffic and takes up to a minute to wake. The workspace's 750 free hours cover one always-awake service, which is Resource-Circularity-Engine; it also keeps the shared Atlas cluster from being paused. Never set `KEEP_AWAKE=1` on both.
 - `backend/hosting_hours.py` counts the free hours used by all apps in the workspace; see `/api/hosting-hours`. The Resource-Circularity-Engine repository checks it daily and raises an alert.
 - Free instances have no persistent disk, so uploaded files are stored in MongoDB and re-cached locally after each restart.
 - Atlas's free cluster holds 512 MB, shared by data and uploaded files. Large IFC/Revit uploads use it fastest; upgrade the cluster if it fills.
