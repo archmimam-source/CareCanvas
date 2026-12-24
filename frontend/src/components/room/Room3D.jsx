@@ -478,7 +478,7 @@ export default function Room3D({ scene, highlightItemId, highlightIds, overlays,
         <directionalLight position={[cx, 5, cz + 8]} intensity={0.55} color="#FFF6E6" />
 
         {/* HDRI-style environment gives PBR materials real reflections */}
-        <Environment preset="apartment" background={false} environmentIntensity={0.6} />
+        <Environment files={`${process.env.PUBLIC_URL || ""}/hdri/lebombo_1k.hdr`} background={false} environmentIntensity={0.6} />
 
         <OrbitControls
           target={[cx, 0.6, cz]}

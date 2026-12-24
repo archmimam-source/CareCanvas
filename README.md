@@ -50,7 +50,7 @@ The first start seeds components, rules, the bundled Revit families and demo acc
 
 ### Free-tier behaviour
 
-- The API sleeps after about 15 minutes without traffic; the next visit wakes it, which can take up to a minute.
+- `KEEP_AWAKE=1` stops the free API from sleeping. It uses nearly all of the workspace's 750 free hours a month, so no other free web service can run in the same Render workspace (static sites are unaffected).
 - Free instances have no persistent disk, so uploaded files are stored in MongoDB and re-cached locally after each restart.
 - Atlas's free cluster holds 512 MB, shared by data and uploaded files. Large IFC/Revit uploads use it fastest; upgrade the cluster if it fills.
 
