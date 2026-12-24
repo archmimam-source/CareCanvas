@@ -6328,7 +6328,8 @@ async def presence_ws(ws: WebSocket, room_id: str):
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get("CORS_ORIGINS","*").split(","),
+    allow_origins=[o.strip() for k, d in (("CORS_ORIGINS", "*"), ("EXTRA_CORS_ORIGINS", ""))
+                   for o in os.environ.get(k, d).split(",") if o.strip()],
     allow_methods=["*"], allow_headers=["*"],
 )
 logging.basicConfig(level=logging.INFO)
